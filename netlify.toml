@@ -1,0 +1,23 @@
+# Netlify deployment config for CK Bike Parts.
+# Root package.json is at the repo root, so this build command installs and
+# builds the client, and installs the server's dependencies so the Netlify
+# Function (netlify/functions/api.js) can bundle them.
+[build]
+  command = "npm run netlify-build"
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Route API calls to the serverless function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# React Router client-side routing — send everything else to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

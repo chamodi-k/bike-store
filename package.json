@@ -1,0 +1,19 @@
+{
+  "name": "bike-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node server/index.js",
+    "client": "cd client && npm run dev -- --host 0.0.0.0",
+    "build": "cd client && npm run build",
+    "netlify-build": "npm install --prefix client && npm install --prefix server && npm run build --prefix client"
+  },
+  "dependencies": {
+    "serverless-http": "^3.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

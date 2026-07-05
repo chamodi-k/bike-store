@@ -1,0 +1,433 @@
+/* ============================================================
+   CK BIKE PARTS — Workshop / Pit-Lane visual identity
+   Palette   : Asphalt #0a0b0c, Panel #16181a, Steel #9aa1a7,
+               Hazard Yellow #f2b705 (signature), Heat Orange #ff5a1f (price)
+   Display   : Oswald (condensed, tank-decal energy)
+   Body      : IBM Plex Sans
+   Mono/Spec : IBM Plex Mono (prices, stock, specs read like a service manual)
+   Signature : hazard chevron stripe — pit-lane / floor-tape marking
+   ============================================================ */
+
+:root {
+  --asphalt: #0a0b0c;
+  --asphalt-2: #121315;
+  --panel: #17191b;
+  --panel-raised: #1e2124;
+  --line: rgba(255, 255, 255, 0.09);
+  --steel: #9aa1a7;
+  --text: #f2f3f3;
+  --hazard: #f2b705;
+  --hazard-soft: rgba(242, 183, 5, 0.16);
+  --heat: #ff5a2e;
+  --heat-soft: rgba(255, 90, 46, 0.14);
+
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--asphalt);
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(242, 183, 5, 0.05), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(255, 90, 46, 0.05), transparent 55%),
+    var(--asphalt);
+  color: var(--text);
+}
+
+a { color: inherit; text-decoration: none; }
+img { width: 100%; display: block; border-radius: 4px; object-fit: cover; }
+button, input, select, textarea { font: inherit; }
+
+h1, h2, h3 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.mono, .price-block strong, .old-price, .stat-card strong, .order-list, .helper-text + .admin-form input[type="number"] {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ---------- signature: hazard chevron strip ---------- */
+.hazard-strip {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hazard) 0, var(--hazard) 10px,
+    #1a1a1a 10px, #1a1a1a 20px
+  );
+  border-radius: 3px;
+}
+
+/* ============================================================
+   Shell / Nav
+   ============================================================ */
+.app-shell { min-height: 100vh; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+  background: rgba(10, 11, 12, 0.82);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.brand::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 22px;
+  background-image: repeating-linear-gradient(-45deg, var(--hazard) 0 4px, #1a1a1a 4px 8px);
+  border-radius: 2px;
+}
+
+nav { display: flex; align-items: center; gap: 1.8rem; }
+nav a {
+  color: var(--steel);
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  transition: color .15s ease;
+}
+nav a:hover { color: var(--hazard); }
+.nav-user {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--steel);
+}
+.nav-logout, .nav-cta {
+  padding: 0.5rem 1rem;
+  font-size: 0.78rem;
+}
+
+main { padding: 0 2rem 4rem; }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 72vh;
+  align-items: center;
+  gap: 2rem;
+  background:
+    linear-gradient(120deg, rgba(6,6,7,0.92), rgba(10,11,12,0.75)),
+    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3rem;
+  margin-top: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background-image: repeating-linear-gradient(-45deg, var(--hazard) 0 10px, #0a0b0c 10px 20px);
+}
+
+.eyebrow {
+  color: var(--hazard);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  line-height: 1.05;
+  margin: 0.2rem 0 1.1rem;
+}
+.hero p { max-width: 560px; color: var(--steel); font-size: 1.02rem; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; }
+
+.spec-strip {
+  display: flex;
+  gap: 2.2rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.spec-strip div { display: flex; flex-direction: column; gap: 0.15rem; }
+.spec-strip strong {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.4rem;
+  color: var(--hazard);
+}
+.spec-strip span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--steel);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform .15s ease, filter .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn.primary { background: var(--hazard); color: #14140d; }
+.btn.secondary { background: transparent; color: var(--text); border-color: rgba(255,255,255,0.25); }
+.btn.whatsapp { background: #25D366; color: #06210f; }
+.btn.full { width: 100%; }
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section { margin-top: 3.2rem; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.section-heading h2 { font-size: 1.6rem; }
+.section-heading p { color: var(--steel); margin: 0.3rem 0 0; font-size: 0.92rem; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.1rem;
+  transition: border-color .15s ease, transform .15s ease;
+}
+
+.category-grid, .product-grid, .testimonial-grid, .gallery-grid, .stats-grid { display: grid; gap: 1.1rem; }
+.category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.category-card {
+  min-height: 96px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+.category-card:hover { border-left-color: var(--hazard); transform: translateX(2px); }
+
+.product-card { display: flex; flex-direction: column; gap: 0.75rem; }
+.product-card:hover { border-color: rgba(242, 183, 5, 0.4); }
+.product-card h3 { font-size: 1.02rem; letter-spacing: 0.01em; }
+.product-card > p { color: var(--steel); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; margin: -0.3rem 0 0; }
+
+.price-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+.price-row.large { font-size: 1.2rem; margin: 0.8rem 0; }
+.price-block { display: flex; flex-direction: column; gap: 0.25rem; }
+.price-block strong { color: var(--heat); font-size: 1.05rem; }
+.discount-badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--hazard);
+  background: var(--hazard-soft);
+  border: 1px solid rgba(242, 183, 5, 0.3);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  width: fit-content;
+}
+.old-price { color: var(--steel); text-decoration: line-through; font-size: 0.88rem; }
+
+.testimonial-card { display: flex; flex-direction: column; gap: 0.6rem; }
+.testimonial-card p { font-size: 1rem; color: var(--text); font-style: italic; }
+.testimonial-card strong { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; }
+.testimonial-card span { color: var(--steel); font-size: 0.82rem; }
+
+.gallery-card { padding: 0; overflow: hidden; }
+.gallery-card img { border-radius: 6px 6px 0 0; }
+.gallery-card h3 {
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  background: var(--panel-raised);
+}
+
+/* ============================================================
+   Shop / Admin layout
+   ============================================================ */
+.shop-layout, .admin-layout { display: grid; grid-template-columns: 280px 1fr; gap: 1.4rem; margin-top: 1.5rem; }
+.sidebar { height: fit-content; position: sticky; top: 90px; }
+.sidebar h2, .sidebar h3 { margin-bottom: 0.3rem; }
+.sidebar > p { color: var(--steel); font-size: 0.85rem; margin-top: 0; margin-bottom: 1rem; }
+
+.sidebar input, .sidebar select,
+.admin-form input, .admin-form textarea,
+.checkout-form input, .checkout-form select, .checkout-form textarea {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--asphalt-2);
+  color: var(--text);
+}
+.sidebar input::placeholder, .sidebar textarea::placeholder,
+.admin-form input::placeholder, .admin-form textarea::placeholder,
+.checkout-form input::placeholder, .checkout-form textarea::placeholder { color: rgba(244,244,244,0.45); }
+.sidebar select, .checkout-form select, .admin-form select {
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  background: var(--asphalt-2); color: var(--text);
+}
+.sidebar select option, .checkout-form select option { background: var(--asphalt-2); color: var(--text); }
+.sidebar select:focus, .sidebar input:focus,
+.admin-form input:focus, .admin-form textarea:focus,
+.checkout-form input:focus, .checkout-form select:focus, .checkout-form textarea:focus {
+  outline: none; border-color: var(--hazard); box-shadow: 0 0 0 3px var(--hazard-soft);
+}
+
+.content-area .section-heading { margin-top: 0; }
+
+/* ============================================================
+   Product page
+   ============================================================ */
+.product-page { padding: 1.4rem; margin-top: 1.5rem; }
+.product-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.product-hero h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0.3rem 0 0.8rem; }
+.product-hero > div > p { color: var(--steel); }
+.meta-block { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.meta-block h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+.meta-block p { color: var(--steel); font-family: 'IBM Plex Mono', monospace; font-size: 0.88rem; }
+
+.checkout-card {
+  margin-top: 2rem;
+  padding: 1.4rem;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--hazard);
+}
+.checkout-card h3 { font-size: 1.1rem; }
+.checkout-card > p { color: var(--steel); font-size: 0.9rem; margin-top: 0.3rem; }
+.checkout-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1rem; }
+.checkout-form textarea { grid-column: 1 / -1; min-height: 90px; }
+.checkout-form button { grid-column: 1 / -1; }
+.order-message { margin-top: 0.9rem; color: var(--hazard); font-weight: 600; font-family: 'IBM Plex Mono', monospace; font-size: 0.88rem; }
+
+/* ============================================================
+   Admin
+   ============================================================ */
+.stats-grid { margin-bottom: 1.4rem; }
+.stat-card { text-align: left; }
+.stat-card h3 { font-size: 0.8rem; color: var(--steel); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.stat-card strong { font-size: 1.7rem; color: var(--hazard); }
+.admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.admin-form textarea { grid-column: 1 / -1; min-height: 90px; }
+.admin-form button { grid-column: 1 / -1; }
+.helper-text { color: var(--steel); margin-top: -0.3rem; margin-bottom: 0.9rem; font-size: 0.88rem; grid-column: 1 / -1; }
+.preview-image { width: 100%; max-height: 220px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); grid-column: 1 / -1; }
+.order-list { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+.order-list li { color: var(--steel); font-size: 0.9rem; }
+.order-list strong { color: var(--text); }
+
+/* ============================================================
+   Auth pages (Login / Register)
+   ============================================================ */
+.auth-layout {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  margin-top: 1.5rem;
+}
+.auth-card { width: 100%; max-width: 420px; padding: 2rem; border-top: 3px solid var(--hazard); }
+.auth-card h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+.auth-card .helper-text { margin-bottom: 1.3rem; }
+.auth-form { display: grid; gap: 0.85rem; }
+.auth-form input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--asphalt-2);
+  color: var(--text);
+}
+.auth-form input:focus {
+  outline: none; border-color: var(--hazard); box-shadow: 0 0 0 3px var(--hazard-soft);
+}
+.auth-error {
+  color: var(--heat);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  margin: 0;
+}
+.auth-switch { margin-top: 1.2rem; color: var(--steel); font-size: 0.9rem; text-align: center; }
+.auth-switch a { color: var(--hazard); font-weight: 600; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 960px) {
+  .hero, .product-hero { grid-template-columns: 1fr; }
+  .product-grid, .category-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-layout, .admin-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .admin-form, .checkout-form { grid-template-columns: 1fr; }
+  .spec-strip { flex-wrap: wrap; gap: 1.2rem; }
+}
+
+@media (max-width: 640px) {
+  main { padding: 0 1rem 3rem; }
+  .topbar { padding: 1rem; }
+  .hero { padding: 1.5rem; min-height: auto; }
+  .product-grid, .category-grid, .gallery-grid, .testimonial-grid, .stats-grid { grid-template-columns: 1fr; }
+  .section-heading { flex-direction: column; align-items: flex-start; }
+}
